@@ -202,32 +202,42 @@ page = st.sidebar.radio(
 )
 
 
+# ---------------- TOP NAVIGATION ----------------
+
+tab1, tab2, tab3, tab4 = st.tabs([
+    "📋 Overview",
+    "💰 Claim Prediction",
+    "🛡️ Fraud Detection",
+    "📊 Analytics",
+])
+
+
 # ---------------- OVERVIEW ----------------
 
-if page == "Overview":
+with tab1:
     st.header("Project Overview")
+    # ... keep all your existing Overview code indented inside here ...
 
-    st.write(
-        "This application uses supervised machine learning to estimate insurance "
-        "claim settlement amounts and predict synthetic fraud flags."
-    )
 
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Dataset Records", f"{len(df):,}")
-    col2.metric("Regression Models", len(regressors))
-    col3.metric("Classification Models", len(classifiers))
+# ---------------- CLAIM PREDICTION ----------------
 
-    st.subheader("Model Performance (80/20 Train-Test Split)")
-    m1, m2 = st.columns(2)
-    with m1:
-        st.markdown("**Claim Amount Regression**")
-        st.dataframe(reg_scores_df, use_container_width=True, hide_index=True)
-    with m2:
-        st.markdown("**Fraud Flag Classification**")
-        st.dataframe(clf_scores_df, use_container_width=True, hide_index=True)
+with tab2:
+    st.header("💰 Insurance Claim Prediction")
+    # ... keep all your existing Claim Prediction code indented inside here ...
 
-    st.subheader("Dataset Preview")
-    st.dataframe(df.head(10), use_container_width=True)
+
+# ---------------- FRAUD DETECTION ----------------
+
+with tab3:
+    st.header("🛡️ Synthetic Fraud-Flag Prediction")
+    # ... keep all your existing Fraud Detection code indented inside here ...
+
+
+# ---------------- ANALYTICS ----------------
+
+with tab4:
+    st.header("📊 Insurance Analytics")
+    # ... keep all your existing Analytics code indented inside here ...
 
 
 # ---------------- CLAIM PREDICTION ----------------
