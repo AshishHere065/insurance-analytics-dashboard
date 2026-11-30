@@ -87,7 +87,6 @@ def train_models():
     if y_fraud.nunique() < 2:
         raise ValueError("The fraud target must contain at least two classes.")
 
-    # 80/20 split for evaluation metrics, then fit on full dataset for predictions
     X_tr_c, X_te_c, y_tr_c, y_te_c = train_test_split(
         X, y_claim, test_size=0.2, random_state=42
     )
@@ -194,14 +193,6 @@ def customer_form(form_key):
     return submitted, new_data
 
 
-# ---------------- SIDEBAR NAVIGATION ----------------
-
-page = st.sidebar.radio(
-    "Navigation",
-    ["Overview", "Claim Prediction", "Fraud Detection", "Analytics"],
-)
-
-
 # ---------------- TOP NAVIGATION ----------------
 
 tab1, tab2, tab3, tab4 = st.tabs([
@@ -216,33 +207,33 @@ tab1, tab2, tab3, tab4 = st.tabs([
 
 with tab1:
     st.header("Project Overview")
-    # ... keep all your existing Overview code indented inside here ...
+
+    st.write(
+        "This application uses supervised machine learning to estimate insurance "
+        "claim settlement amounts and predict synthetic fraud flags."
+    )
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Dataset Records", f"{len(df):,}")
+    col2.metric("Regression Models", len(regressors))
+    col3.metric("Classification Models", len(classifiers))
+
+    st.subheader("Model Performance (80/20 Train-Test Split)")
+    m1, m2 = st.columns(2)
+    with m1:
+        st.markdown("**Claim Amount Regression**")
+        st.dataframe(reg_scores_df, use_container_width=True, hide_index=True)
+    with m2:
+        st.markdown("**Fraud Flag Classification**")
+        st.dataframe(clf_scores_df, use_container_width=True, hide_index=True)
+
+    st.subheader("Dataset Preview")
+    st.dataframe(df.head(10), use_container_width=True)
 
 
 # ---------------- CLAIM PREDICTION ----------------
 
 with tab2:
-    st.header("💰 Insurance Claim Prediction")
-    # ... keep all your existing Claim Prediction code indented inside here ...
-
-
-# ---------------- FRAUD DETECTION ----------------
-
-with tab3:
-    st.header("🛡️ Synthetic Fraud-Flag Prediction")
-    # ... keep all your existing Fraud Detection code indented inside here ...
-
-
-# ---------------- ANALYTICS ----------------
-
-with tab4:
-    st.header("📊 Insurance Analytics")
-    # ... keep all your existing Analytics code indented inside here ...
-
-
-# ---------------- CLAIM PREDICTION ----------------
-
-elif page == "Claim Prediction":
     st.header("💰 Insurance Claim Prediction")
 
     st.write("Enter customer details to compare three estimated claim amounts.")
@@ -279,7 +270,7 @@ elif page == "Claim Prediction":
 
 # ---------------- FRAUD DETECTION ----------------
 
-elif page == "Fraud Detection":
+with tab3:
     st.header("🛡️ Synthetic Fraud-Flag Prediction")
 
     st.warning(
@@ -324,7 +315,7 @@ elif page == "Fraud Detection":
 
 # ---------------- ANALYTICS ----------------
 
-elif page == "Analytics":
+with tab4:
     st.header("📊 Insurance Analytics")
 
     col1, col2, col3 = st.columns(3)
