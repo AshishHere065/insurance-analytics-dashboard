@@ -314,7 +314,7 @@ with tab2:
         st.bar_chart(chart_df)
 
         st.info(
-            "These are experimental estimates based on your dataset, "
+            "These are experimental estimates based on dataset, "
             "not guaranteed insurance payouts."
         )
 
